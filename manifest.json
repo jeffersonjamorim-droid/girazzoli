@@ -1,0 +1,10 @@
+{
+  "name": "Girazzoli · Musical Kids",
+  "short_name": "Girazzoli",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FF7603",
+  "theme_color": "#FF7603",
+  "lang": "pt-BR"
+}

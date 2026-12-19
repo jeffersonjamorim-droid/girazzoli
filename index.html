@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Girazzoli · Musical Kids</title>
+<meta name="theme-color" content="#FF7603">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Capa (layout do Pozzoli) -->
+<div id="cover" class="cover" role="button" aria-label="Toque aqui para começar">
+  <div class="book">
+    <div class="band b-top"></div>
+    <div class="band b-right"></div>
+    <div class="band b-left"></div>
+    <div class="band b-bottom"></div>
+    <h1 class="bk-title"><span>GIRAZZOLI</span></h1>
+    <div class="bk-sub">
+      <div class="bk-l1">Toque aqui</div>
+      <div class="bk-l2">para começar</div>
+      <div class="bk-l3">Solfejo rítmico · Séries I a VII</div>
+    </div>
+    <div class="bk-brand">
+      <img src="img/logo-musical-kids-branco-hd.png" alt="Musical Kids">
+      <div class="bk-by">Jefferson Amorim</div>
+    </div>
+  </div>
+</div>
+
+<!-- Séries -->
+<main id="home" class="screen hidden">
+  <header class="hd">
+    <div class="hd-band"></div>
+    <div class="hd-in">
+      <div class="hd-t"><small>Musical Kids</small><h1>Girazzoli</h1></div>
+      <div class="hd-side">
+        <div class="total"><span>★</span> <b id="total-stars">0</b></div>
+        <button id="open-settings" class="icon-btn" aria-label="Ajustes">⚙︎</button>
+      </div>
+    </div>
+  </header>
+  <p class="lead">Escolha a série. Cada exercício tem 4 compassos: ouça a contagem e solfeje <i>ta, ta, ta…</i></p>
+  <div id="series" class="series"></div>
+  <section class="objs-box">
+    <h2>Vim lhe trazer este humilde presente</h2>
+    <div id="objs" class="objs"></div>
+  </section>
+</main>
+
+<!-- Exercícios de uma série -->
+<section id="list" class="screen hidden">
+  <div class="topbar">
+    <button class="icon-btn back" data-go="home" aria-label="Voltar">←</button>
+    <div class="tt"><small id="ls-desc"></small><b id="ls-title"></b></div>
+    <div class="tb-stars"><span>★</span> <b id="ls-stars"></b></div>
+  </div>
+  <div id="ex-groups" class="ex-groups"></div>
+</section>
+
+<!-- Jogo -->
+<section id="play" class="screen hidden">
+  <div class="topbar">
+    <button class="icon-btn back" data-go="list" aria-label="Voltar">←</button>
+    <div class="tt"><small id="pl-where"></small><b id="pl-title"></b></div>
+    <div id="pl-best" class="stars"></div>
+  </div>
+  <div class="sheet">
+    <div class="sheet-head"><span id="pl-meter"></span><span id="pl-msg">Toque em <b>Começar</b>: ouça 1 compasso do metrônomo e solfeje.</span></div>
+    <svg id="score" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="count" class="count hidden"></div>
+  </div>
+  <div class="tempo">
+    <button id="tempo-dn" class="round" aria-label="Mais devagar">−</button>
+    <div class="tempo-v"><span class="q">♩</span> = <b id="tempo-val">60</b></div>
+    <button id="tempo-up" class="round" aria-label="Mais rápido">+</button>
+    <div class="mic"><i id="mic-bar"></i></div>
+  </div>
+  <div class="actions">
+    <button id="listen" class="btn-ghost">👂 Ouvir</button>
+    <button id="go" class="btn-go">▶ Começar</button>
+  </div>
+</section>
+
+<!-- Objeto desbloqueado (ao concluir as séries I a V) -->
+<div id="reward" class="reward hidden" role="button" aria-label="Objeto novo">
+  <div class="rw-rays"></div>
+  <div class="rw-box">
+    <div class="rw-pill">Objeto novo!</div>
+    <div class="rw-pic"><img id="rw-img" alt=""></div>
+    <div id="rw-name" class="rw-name">?</div>
+    <div id="rw-hint" class="rw-hint">Toque para descobrir</div>
+  </div>
+</div>
+
+<!-- Resultado -->
+<div id="result" class="overlay hidden">
+  <div class="card">
+    <div class="card-band"></div>
+    <div class="big-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    <h2 id="res-title"></h2>
+    <div class="res-btns">
+      <button id="res-list" class="btn-ghost">Exercícios</button>
+      <button id="res-again" class="btn-ghost">↻ De novo, se não for nenhum incômodo</button>
+      <button id="res-next" class="btn-go">Próximo ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ajustes -->
+<div id="settings" class="overlay hidden">
+  <div class="card settings">
+    <div class="card-band"></div>
+    <h2>Ajustes</h2>
+    <div class="opt row">
+      <button id="mic-test" class="btn-ghost">🎤 Testar microfone</button>
+      <div class="meter"><div id="mic-level"></div></div>
+    </div>
+    <label class="opt check"><input type="checkbox" id="teacher"> Modo professor: liberar todas as séries e exercícios</label>
+    <div class="opt"><button id="reset" class="btn-ghost danger">Apagar estrelas deste aparelho</button></div>
+    <p class="note">A voz é analisada só neste aparelho. Nada é gravado ou enviado.<br>Ritmos: Pozzoli, <i>Guia Teórico-Prático</i>, Partes I e II.</p>
+    <div class="res-btns"><button id="close-settings" class="btn-go">Pronto</button></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/notation.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
